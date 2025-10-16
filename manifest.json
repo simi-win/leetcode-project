@@ -1,7 +1,7 @@
 {
-    "name": "Leetcode Assistant",
-    "description": "Base Level Extension",
-    "version": "1.0",
+    "name": "AI Debug Assistant",
+    "description": "AI-powered debugging assistant with code selection and chat functionality",
+    "version": "2.0",
     "manifest_version": 3,
     "action": {
       "default_popup": "hello.html",
@@ -13,12 +13,46 @@
                 "https://leetcode.com/*",
                 "https://*.leetcode.com/*",
                 "https://leetcode.cn/*",
-                "https://*.leetcode.cn/*"
+                "https://*.leetcode.cn/*",
+                "https://codeforces.com/*",
+                "https://*.codeforces.com/*",
+                "https://hackerrank.com/*",
+                "https://*.hackerrank.com/*",
+                "https://codechef.com/*",
+                "https://*.codechef.com/*"
             ],
             "js": [
                 "contentScript.js"
             ],
             "run_at": "document_idle"
         }
+    ],
+    "web_accessible_resources": [
+        {
+            "resources": [
+                "chat-widget.html",
+                "chat-widget.js"
+            ],
+            "matches": [
+                "https://leetcode.com/*",
+                "https://*.leetcode.com/*",
+                "https://leetcode.cn/*",
+                "https://*.leetcode.cn/*",
+                "https://codeforces.com/*",
+                "https://*.codeforces.com/*",
+                "https://hackerrank.com/*",
+                "https://*.hackerrank.com/*",
+                "https://codechef.com/*",
+                "https://*.codechef.com/*"
+            ]
+        }
+    ],
+    "permissions": [
+        "activeTab",
+        "storage"
+    ],
+    "host_permissions": [
+        "http://localhost:5000/*",
+        "http://localhost:8501/*"
     ]
-  }
+}

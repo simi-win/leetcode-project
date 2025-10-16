@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Debug Assistant - Demo Page</title>
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            line-height: 1.6;
+            background: #f8fafc;
+        }
+        .container {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        .code-block {
+            background: #f4f4f4;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 16px 0;
+            font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+            font-size: 14px;
+            overflow-x: auto;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+        .code-block:hover {
+            background: #e8e8e8;
+        }
+        .problem-section {
+            background: #f9f9f9;
+            border-left: 4px solid #3b82f6;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 0 8px 8px 0;
+        }
+        .instructions {
+            background: #e0f2fe;
+            border: 1px solid #81d4fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        h1, h2 {
+            color: #1f2937;
+        }
+        .highlight {
+            background: #fef3c7;
+            padding: 2px 4px;
+            border-radius: 4px;
+        }
+        .test-button {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin: 10px 5px;
+            transition: background-color 0.2s;
+        }
+        .test-button:hover {
+            background: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🤖 AI Debug Assistant - Demo Page</h1>
+        
+        <div class="instructions">
+            <h2>📋 How to Test the Extension</h2>
+            <ol>
+                <li>Make sure the browser extension is loaded and the Flask API server is running</li>
+                <li>Select any code block below by highlighting it with your mouse</li>
+                <li>Click the floating "C" button that appears next to your selection</li>
+                <li>The chat widget should open with your selected code</li>
+                <li>Ask the AI to help debug or explain the code!</li>
+            </ol>
+            <p><strong>Alternative:</strong> Click the 💬 button in the bottom-left corner or press <kbd>Ctrl/Cmd + Shift + C</kbd> to open the chat directly.</p>
+            
+            <div style="margin-top: 15px;">
+                <button class="test-button" onclick="testCodeSelection()">Test Code Selection</button>
+                <button class="test-button" onclick="openChatWidget()">Open Chat Widget</button>
+            </div>
+        </div>
+
+        <div class="problem-section">
+            <h2>🐍 Python Code Example</h2>
+            <p>Here's a sample Python function that might have some issues:</p>
+            <div class="code-block" id="python-code">
+def find_maximum_subarray_sum(arr):
+    """
+    Find the maximum sum of any contiguous subarray.
+    This implementation has a bug - can you spot it?
+    """
+    if not arr:
+        return 0
+    
+    max_sum = arr[0]
+    current_sum = 0
+    
+    for num in arr:
+        current_sum += num
+        if current_sum > max_sum:
+            max_sum = current_sum
+        if current_sum < 0:
+            current_sum = 0
+    
+    return max_sum
+
+# Test cases
+print(find_maximum_subarray_sum([-2, 1, -3, 4, -1, 2, 1, -5, 4]))  # Should return 6
+print(find_maximum_subarray_sum([1, 2, 3, 4, 5]))  # Should return 15
+print(find_maximum_subarray_sum([-1, -2, -3]))  # Should return -1
+            </div>
+        </div>
+
+        <div class="problem-section">
+            <h2>⚡ JavaScript Code Example</h2>
+            <p>Here's a JavaScript function with potential performance issues:</p>
+            <div class="code-block" id="javascript-code">
+function findDuplicates(arr) {
+    // This function finds duplicate elements in an array
+    let duplicates = [];
+    
+    for (let i = 0; i < arr.length; i++) {
+        for (let j = i + 1; j < arr.length; j++) {
+            if (arr[i] === arr[j]) {
+                if (!duplicates.includes(arr[i])) {
+                    duplicates.push(arr[i]);
+                }
+            }
+        }
+    }
+    
+    return duplicates;
+}
+
+// Test cases
+console.log(findDuplicates([1, 2, 3, 2, 4, 3, 5])); // Should return [2, 3]
+console.log(findDuplicates([1, 2, 3, 4, 5])); // Should return []
+console.log(findDuplicates([1, 1, 1, 1])); // Should return [1]
+            </div>
+        </div>
+
+        <div class="problem-section">
+            <h2>🌳 Binary Tree Problem</h2>
+            <p>Here's a binary tree traversal function:</p>
+            <div class="code-block" id="tree-code">
+class TreeNode:
+    def __init__(self, val=0, left=None, right=None):
+        self.val = val
+        self.left = left
+        self.right = right
+
+def inorder_traversal(root):
+    """
+    Perform inorder traversal of a binary tree.
+    Returns a list of node values in inorder sequence.
+    """
+    result = []
+    
+    def helper(node):
+        if node:
+            helper(node.left)
+            result.append(node.val)
+            helper(node.right)
+    
+    helper(root)
+    return result
+
+# Example usage
+#     1
+#    / \
+#   2   3
+#  / \
+# 4   5
+root = TreeNode(1)
+root.left = TreeNode(2)
+root.right = TreeNode(3)
+root.left.left = TreeNode(4)
+root.left.right = TreeNode(5)
+
+print(inorder_traversal(root))  # Should print [4, 2, 5, 1, 3]
+            </div>
+        </div>
+
+        <div class="problem-section">
+            <h2>🔍 Algorithm Analysis</h2>
+            <p>Here's a sorting algorithm implementation:</p>
+            <div class="code-block" id="sort-code">
+def bubble_sort(arr):
+    """
+    Sort an array using bubble sort algorithm.
+    This implementation could be optimized.
+    """
+    n = len(arr)
+    
+    for i in range(n):
+        for j in range(0, n - i - 1):
+            if arr[j] > arr[j + 1]:
+                # Swap elements
+                arr[j], arr[j + 1] = arr[j + 1], arr[j]
+    
+    return arr
+
+# Test the sorting
+test_array = [64, 34, 25, 12, 22, 11, 90]
+print("Original array:", test_array)
+sorted_array = bubble_sort(test_array.copy())
+print("Sorted array:", sorted_array)
+            </div>
+        </div>
+
+        <div class="instructions">
+            <h2>💡 Try These Test Cases</h2>
+            <ul>
+                <li>Select the <span class="highlight">Python function</span> and ask: "What's wrong with this code?"</li>
+                <li>Select the <span class="highlight">JavaScript function</span> and ask: "How can I optimize this?"</li>
+                <li>Select the <span class="highlight">binary tree code</span> and ask: "Explain how this traversal works"</li>
+                <li>Select the <span class="highlight">bubble sort</span> and ask: "What's the time complexity?"</li>
+            </ul>
+        </div>
+    </div>
+
+    <script>
+        // Add some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('Demo page loaded. Try selecting code and clicking the "C" button!');
+            
+            // Add click handlers to code blocks for easier selection
+            const codeBlocks = document.querySelectorAll('.code-block');
+            codeBlocks.forEach(block => {
+                block.addEventListener('click', function() {
+                    const selection = window.getSelection();
+                    if (selection.toString().trim() === '') {
+                        // Select all text in the code block
+                        const range = document.createRange();
+                        range.selectNodeContents(this);
+                        selection.removeAllRanges();
+                        selection.addRange(range);
+                    }
+                });
+            });
+        });
+
+        function testCodeSelection() {
+            // Simulate selecting the Python code
+            const pythonCode = document.getElementById('python-code');
+            const range = document.createRange();
+            range.selectNodeContents(pythonCode);
+            const selection = window.getSelection();
+            selection.removeAllRanges();
+            selection.addRange(range);
+            
+            // Trigger the selection event
+            setTimeout(() => {
+                const event = new Event('mouseup');
+                document.dispatchEvent(event);
+            }, 100);
+        }
+
+        function openChatWidget() {
+            // Send message to open chat widget
+            window.postMessage({
+                type: 'SHOW_CHAT_WIDGET'
+            }, '*');
+        }
+    </script>
+</body>
+</html>
